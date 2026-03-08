@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: true
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  auto_title_placeholder: "@coderabbitai"
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  sequence_diagrams: true
+  changed_files_summary: true
+
+  path_instructions:
+    - path: "src/app/api/**"
+      instructions: |
+        Review API route handlers for:
+        - Proper auth checks (session.user.id narrowing)
+        - Input validation and sanitization
+        - Correct HTTP status codes
+        - Google Calendar sync error handling (should never block the response)
+        - Prisma query efficiency (avoid N+1)
+
+    - path: "src/lib/auth.ts"
+      instructions: |
+        This is the NextAuth v5 configuration. Verify:
+        - OAuth scopes include Google Calendar access
+        - Session callbacks properly attach user.id
+        - Redirect callbacks are secure (no open redirects)
+
+    - path: "src/lib/google-calendar.ts"
+      instructions: |
+        Review Google Calendar integration for:
+        - Proper token refresh handling
+        - Error resilience (calendar failures must not crash the app)
+        - Correct date/time serialization (ISO 8601)
+
+    - path: "src/components/**"
+      instructions: |
+        Review React components for:
+        - Proper TypeScript types (no 'any')
+        - Accessibility (ARIA labels, keyboard navigation)
+        - Proper cleanup in useEffect hooks
+        - No sensitive data leaks in client components
+
+    - path: "prisma/schema.prisma"
+      instructions: |
+        Review schema changes for:
+        - Proper indexes on frequently queried fields
+        - Cascade delete safety
+        - Required vs optional field correctness
+
+    - path: "**/*.module.css"
+      instructions: |
+        Review CSS modules for:
+        - CSS variable usage (use design tokens from globals.css)
+        - Responsive breakpoints
+        - No hardcoded colors (use variables)
+
+  tools:
+    eslint:
+      enabled: true
+    biome:
+      enabled: false
+    github-checks:
+      enabled: true
+      timeout_ms: 90000
+
+chat:
+  auto_reply: true

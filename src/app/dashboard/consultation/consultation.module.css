@@ -1,0 +1,331 @@
+.consultationPage {
+  display: flex;
+  height: calc(100vh - 60px);
+  margin: -1.5rem;
+  overflow: hidden;
+}
+
+/* ── Sidebar ────────────────────────────────────── */
+.sidebar {
+  width: 320px;
+  min-width: 320px;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebarHeader {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.backLink:hover {
+  color: var(--primary-600);
+}
+
+.patientCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.patientAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary-400), var(--primary-600));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.patientName { font-size: 1.0625rem; font-weight: 700; }
+.patientMeta { font-size: 0.8125rem; color: var(--text-muted); margin-top: 2px; }
+
+.sidebarSection {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.sidebarSectionTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  padding: 0.25rem 0;
+}
+
+.contactRow svg { color: var(--text-muted); flex-shrink: 0; }
+
+.historyItem {
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--gray-50);
+}
+
+.historyItem:last-child { border-bottom: none; }
+
+.historyDate { font-size: 0.75rem; color: var(--text-muted); }
+.historyDiag { font-size: 0.8125rem; margin-top: 2px; }
+
+/* ── Main content ───────────────────────────────── */
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.topBarLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.consultTitle { font-size: 1.125rem; font-weight: 700; }
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.statusActive {
+  background: var(--emerald-50);
+  color: var(--emerald-700);
+}
+
+.statusActive::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald-500);
+  animation: pulse 2s infinite;
+}
+
+.savedIndicator {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.topBarActions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* ── Note editor ────────────────────────────────── */
+.editorArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.noteSections {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.noteSection {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast);
+}
+
+.noteSection:focus-within {
+  box-shadow: 0 0 0 2px var(--primary-200);
+  border-color: var(--primary-300);
+}
+
+.noteSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.noteSectionHeader svg { color: var(--primary-500); }
+
+.noteTextarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.875rem 1rem;
+  border: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.noteTextarea:focus { outline: none; }
+
+/* ── Vitals panel ───────────────────────────────── */
+.vitalsPanel {
+  width: 260px;
+  min-width: 260px;
+}
+
+.vitalsPanelInner {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+
+.vitalsPanelTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vitalsPanelTitle svg { color: var(--primary-500); }
+
+.vitalInput {
+  margin-bottom: 0.75rem;
+}
+
+.vitalLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.vitalField {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+}
+
+.vitalField:focus {
+  border-color: var(--primary-400);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-100);
+}
+
+.previousVitals {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.prevVitalRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  padding: 0.25rem 0;
+  color: var(--text-secondary);
+}
+
+.prevVitalDate { color: var(--text-muted); }
+
+/* ── Follow-up suggestion ───────────────────────── */
+.followUpBanner {
+  margin: 1rem 1.5rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--primary-50), var(--blue-50, #eff6ff));
+  border: 1px solid var(--primary-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.followUpIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--primary-500);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.followUpText { flex: 1; }
+.followUpTitle { font-size: 0.875rem; font-weight: 600; }
+.followUpDesc { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 2px; }
+
+/* ── Loading ────────────────────────────────────── */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1024px) {
+  .sidebar { width: 260px; min-width: 260px; }
+  .vitalsPanel { width: 220px; min-width: 220px; }
+}
+
+@media (max-width: 768px) {
+  .consultationPage { flex-direction: column; height: auto; }
+  .sidebar { width: 100%; min-width: auto; max-height: 300px; border-right: none; border-bottom: 1px solid var(--border-color); }
+  .editorArea { flex-direction: column; }
+  .vitalsPanel { width: 100%; min-width: auto; }
+}
